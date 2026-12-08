@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2 5q4-2.2 9 0v8q-5-2.2-9 0z%22 fill=%22%23f35325%22/%3E%3Cpath d=%22M12 5q5 2.2 10 0v8q-5 2.2-10 0z%22 fill=%22%2381bc06%22/%3E%3Cpath d=%22M2 14q4-2.2 9 0v7q-5-2.2-9 0z%22 fill=%22%2305a6f0%22/%3E%3Cpath d=%22M12 14q5 2.2 10 0v7q-5 2.2-10 0z%22 fill=%22%23ffba08%22/%3E%3C/svg%3E">
+<title>Martin Pazdera — CV</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 11px Tahoma, Verdana, "Segoe UI", sans-serif; user-select: none; background: #000; }
+  svg.i { width: 16px; height: 16px; flex: none; }
+  html, body, button, select, label { cursor: var(--arrow, default); }
+  a, a *, [data-open], .item, .task, .tbtn, .xpbtn { cursor: var(--hand, pointer); }
+  .notepad .content, input[type=number] { cursor: text; }
+  body.busy, body.busy * { cursor: var(--busy, progress) !important; }
+
+  /* ================= Boot + welcome screens ================= */
+  #boot { position: fixed; inset: 0; z-index: 30000; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: var(--hand, pointer); }
+  #boot .logo { display: flex; align-items: flex-end; gap: 10px; font: bold 46px "Franklin Gothic Medium", "Trebuchet MS", Arial, sans-serif; letter-spacing: -1px; }
+  #boot .logo svg { width: 64px; height: 64px; }
+  #boot .logo sup { color: #ff7b10; font: italic bold 30px "Trebuchet MS", Arial; margin-left: 2px; vertical-align: top; position: relative; top: -16px; }
+  #boot .ed { margin: -6px 0 70px 150px; font: italic 15px "Trebuchet MS", Arial; color: #ccc; }
+  #boot .bar { width: 124px; height: 18px; border: 2px solid #b2b2b2; border-radius: 4px; padding: 2px; overflow: hidden; position: relative; }
+  #boot .bar span { position: absolute; top: 2px; width: 9px; height: 10px; border-radius: 1px; background: linear-gradient(#2838c7, #5979ef 30%, #8da5f6 50%, #5979ef 70%, #2838c7); animation: slide 2s linear infinite; }
+  #boot .bar span:nth-child(2) { animation-delay: .12s; } #boot .bar span:nth-child(3) { animation-delay: .24s; }
+  @keyframes slide { from { left: -30px; } to { left: 130px; } }
+  #boot .foot { position: absolute; bottom: 24px; left: 30px; right: 30px; display: flex; justify-content: space-between; font-size: 13px; color: #aaa; }
+
+  #welcome { position: fixed; inset: 0; z-index: 29000; display: flex; flex-direction: column; background: #5a7edc; transition: opacity .6s; }
+  #welcome.gone { opacity: 0; pointer-events: none; }
+  #welcome .top, #welcome .bot { height: 78px; background: #00309c; flex: none; position: relative; }
+  #welcome .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, #00309c, #fff 40%, #00309c); }
+  #welcome .bot { background: linear-gradient(#003399, #00309c); display: flex; align-items: center; padding: 0 30px; color: #fff; font-size: 14px; }
+  #welcome .bot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #00309c, #f99736 40%, #00309c); }
+  #welcome .mid { flex: 1; display: flex; align-items: center; background: radial-gradient(ellipse 50% 70% at 12% 15%, #94b4f5, #5a7edc 70%); }
+  #welcome .left { flex: 1; text-align: right; padding-right: 40px; color: #fff; }
+  #welcome .left h1 { margin: 0; font: italic bold 52px "Trebuchet MS", Arial; letter-spacing: -1px; text-shadow: 1px 2px 3px rgba(0,0,0,.3); }
+  #welcome .left p { margin: 6px 0 0; font-size: 15px; }
+  #welcome .split { width: 1px; align-self: stretch; margin: 60px 0; background: linear-gradient(transparent, #fff 50%, transparent); }
+  #welcome .right { flex: 1; padding-left: 30px; }
+  #welcome .user { display: inline-flex; align-items: center; gap: 14px; padding: 10px 40px 10px 10px; border-radius: 8px; cursor: var(--hand, pointer); color: #fff; }
+  #welcome .user:hover { background: linear-gradient(90deg, #0d3fae, rgba(90,126,220,0)); }
+  #welcome .user b { display: block; font: 21px "Trebuchet MS", Arial; }
+  #welcome .user small { font-size: 13px; color: #d9e4ff; }
+  .avatar { width: 56px; height: 56px; flex: none; border: 3px solid #fff; border-radius: 5px; overflow: hidden; box-shadow: 1px 1px 4px rgba(0,0,0,.4); }
+  .avatar svg { width: 100%; height: 100%; display: block; }
+
+  /* ================= Desktop + wallpaper ================= */
+  #desktop { position: fixed; inset: 0 0 30px 0; overflow: hidden; background: #3a7bd5; }
+  #wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #icons { position: absolute; inset: 0; }
+  #icons .icon { position: absolute; transition: left .15s, top .15s; }
+  #icons .icon.dragging { transition: none; opacity: .75; z-index: 4; }
+  .icon { width: 76px; padding: 3px 1px; text-align: center; color: #fff; cursor: var(--arrow, default); }
+  .icon svg { width: 32px; height: 32px; display: block; margin: 0 auto 4px; filter: drop-shadow(2px 2px 1px rgba(0,0,0,.3)); }
+  .icon span { text-shadow: 1px 1px 1px #000, 1px 1px 2px #000; line-height: 1.25; padding: 0 2px; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  .icon.sel span { background: #0b61ff; text-shadow: none; outline: 1px dotted #ffd; }
+  .icon.sel svg { filter: drop-shadow(2px 2px 1px rgba(0,0,0,.3)) brightness(.7) sepia(1) hue-rotate(190deg) saturate(4); }
+  #selbox { position: absolute; border: 1px solid #3169c6; background: rgba(49,105,198,.25); display: none; z-index: 5; }
+
+  /* ================= Windows ================= */
+  .win { position: absolute; min-width: 300px; display: flex; flex-direction: column; background: #ece9d8; padding: 0 3px 3px; border-radius: 8px 8px 0 0;
+    background-image: linear-gradient(90deg, #0019cf, #0855dd 1px, #0855dd 2px, #ece9d8 3px, #ece9d8 calc(100% - 3px), #0855dd calc(100% - 2px), #001de5);
+    box-shadow: 0 0 0 1px #001ea0, 3px 5px 14px rgba(0,0,0,.4); }
+  .win::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(#0855dd, #001ea0); }
+  .win.inactive { background-image: linear-gradient(90deg, #6d81d4, #7c95e4 1px, #ece9d8 3px, #ece9d8 calc(100% - 3px), #7c95e4 calc(100% - 2px), #6d81d4); box-shadow: 0 0 0 1px #7a8ed2, 3px 5px 14px rgba(0,0,0,.3); }
+  .win.inactive::after { background: #7c95e4; }
+  .win.inactive .title { background: linear-gradient(#7697e7, #7e9ee3 3%, #94afe8 6%, #97b4e9 8%, #82a5e4 14%, #7c9fe2 17%, #7996de 25%, #7b99e1 56%, #82a9e9 81%, #80a5e7 89%, #7b96e1 94%, #7a93df 97%, #abbae3); color: #d8e4f8; text-shadow: none; }
+  .win.inactive .tbtn { opacity: .6; }
+  .win.max { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
+  .win.max .title { border-radius: 0; }
+  .title { height: 29px; margin: 0 -3px; display: flex; align-items: center; gap: 4px; padding: 0 5px 0 6px; border-radius: 7px 7px 0 0; color: #fff; cursor: var(--arrow, default);
+    font: bold 13px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px #0f1089;
+    background: linear-gradient(#0058ee, #3593ff 4%, #288eff 6%, #127dff 8%, #036ffc 10%, #0262ee 14%, #0057e5 20%, #0054e3 24%, #0055eb 56%, #005bf5 66%, #026afe 76%, #0062ef 86%, #0052d6 92%, #0040ab 94%, #003092); }
+  .title b { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 2px; }
+  .tbtn { width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px; cursor: var(--hand, pointer); position: relative; flex: none;
+    background: radial-gradient(circle at 90% 90%, #0054e9 0%, #2263d5 55%, #4479e4 70%, #a3bbec 90%, #fff 100%); box-shadow: inset -1px -1px 1px #0a2ba0; }
+  .tbtn:hover { filter: brightness(1.2); } .tbtn:active { filter: brightness(.85); }
+  .tbtn.close { background: radial-gradient(circle at 90% 90%, #cc4600 0%, #dc6527 55%, #cd7546 70%, #ffccb2 90%, #fff 100%); box-shadow: inset -1px -1px 1px #9b2c00; }
+  .tbtn::before, .tbtn::after { content: ""; position: absolute; background: #fff; }
+  .tbtn.min::before { left: 4px; bottom: 4px; width: 7px; height: 3px; }
+  .tbtn.max::before { left: 4px; top: 4px; width: 11px; height: 11px; background: none; border: 1px solid #fff; border-top-width: 3px; }
+  .tbtn.close::before, .tbtn.close::after { left: 9px; top: 3px; width: 2px; height: 14px; transform: rotate(45deg); }
+  .tbtn.close::after { transform: rotate(-45deg); }
+
+  .menubar { display: flex; align-items: center; padding: 1px 2px; border-bottom: 1px solid #d0cdbc; background: #ece9d8; }
+  .menubar span { padding: 2px 6px; }
+  .menubar span:hover { background: #316ac5; color: #fff; }
+  .menubar .logo { margin-left: auto; width: 36px; height: 20px; background: #fff; display: grid; place-items: center; border-left: 1px solid #d0cdbc; }
+  .toolbar { display: flex; align-items: center; gap: 2px; padding: 2px 4px; border-bottom: 1px solid #d0cdbc; background: linear-gradient(#f8f7f1, #ece9d8); }
+  .tool { display: flex; align-items: center; gap: 4px; padding: 2px 6px 2px 3px; border: 1px solid transparent; border-radius: 3px; color: #000; }
+  .tool:hover { border-color: #cecec3; background: linear-gradient(#fff, #f0f0ea 60%, #dcdcd0); }
+  .tool svg { width: 24px; height: 24px; }
+  .tool.dis { opacity: .45; } .tool.dis:hover { border-color: transparent; background: none; }
+  .sep { width: 1px; height: 26px; background: #c5c2b2; border-right: 1px solid #fff; margin: 0 3px; }
+  .addr { display: flex; align-items: center; gap: 5px; padding: 2px 4px; border-bottom: 1px solid #d0cdbc; color: #6d6d6d; }
+  .addr .field { flex: 1; display: flex; align-items: center; gap: 4px; height: 21px; background: #fff; border: 1px solid #7f9db9; padding: 0 0 0 3px; color: #000; }
+  .addr .field em { flex: 1; font-style: normal; }
+  .addr .drop { width: 17px; height: 19px; background: linear-gradient(#c5d6fc, #a9c1f5); border-left: 1px solid #fff; display: grid; place-items: center; color: #4d6185; font-size: 8px; }
+  .addr .go { display: flex; align-items: center; gap: 3px; color: #000; padding-right: 4px; }
+  .addr .go i { width: 18px; height: 18px; border-radius: 3px; background: linear-gradient(135deg, #7bd36b, #2a9a1c); position: relative; }
+  .addr .go i::after { content: "→"; position: absolute; inset: 0; color: #fff; font: bold 12px/18px Tahoma; text-align: center; font-style: normal; }
+
+  .body { flex: 1; display: flex; overflow: hidden; background: #fff; border: 1px solid #919b9c; border-top: 0; }
+  .side { width: 186px; flex: none; padding: 12px 12px; background: linear-gradient(#7ba2e7, #6375d6); overflow: auto; }
+  .pane { margin-bottom: 12px; }
+  .pane h4 { margin: 0; height: 25px; padding: 0 4px 0 11px; display: flex; align-items: center; border-radius: 5px 5px 0 0; color: #215dc6; font-size: 11px; cursor: var(--hand, pointer); background: linear-gradient(90deg, #fff 30%, #c6d3f7); }
+  .pane h4:hover { color: #428eff; }
+  .pane h4 span { flex: 1; }
+  .pane h4 i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #b7c6ef; background: #fff; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.15); }
+  .pane h4 i::before { content: "︽"; position: absolute; inset: 0; text-align: center; font: bold 9px/17px Tahoma; color: #215dc6; font-style: normal; }
+  .pane.shut h4 i::before { content: "︾"; }
+  .pane .in { padding: 8px 10px; background: #d6dff7; border: 1px solid #fff; border-top: 0; color: #000; line-height: 1.6; }
+  .pane.shut .in { display: none; }
+  .pane .in a { display: flex; align-items: center; gap: 5px; color: #215dc6; text-decoration: none; cursor: var(--hand, pointer); }
+  .pane .in a:hover { text-decoration: underline; color: #428eff; }
+  .content { flex: 1; overflow: auto; padding: 14px 18px; line-height: 1.6; user-select: text; font-size: 12px; }
+  .content h2 { margin: 0 0 8px; font: bold 17px "Trebuchet MS", Tahoma; color: #0a246a; display: flex; align-items: center; gap: 10px; }
+  .content h3 { margin: 14px 0 2px; font-size: 12px; color: #0a246a; }
+  .content a { color: #0645ad; }
+  .content ul { margin: 4px 0; padding-left: 18px; }
+  .files { display: flex; flex-wrap: wrap; gap: 6px 4px; align-content: flex-start; }
+  .files .icon { color: #000; width: 90px; }
+  .files .icon svg { width: 40px; height: 40px; filter: none; }
+  .files .icon span { text-shadow: none; }
+  .files .icon.sel span { color: #fff; background: #316ac5; outline: 1px dotted #000; }
+  .files .icon.sel svg { filter: brightness(.75) sepia(1) hue-rotate(190deg) saturate(3); }
+  .status { display: flex; height: 22px; margin-top: 1px; font-size: 11px; color: #000; background: #ece9d8; }
+  .status span { padding: 3px 6px; border-right: 1px solid #c5c2b2; }
+  .status span:first-child { flex: 1; }
+  .status .mc { display: flex; align-items: center; gap: 4px; padding-right: 14px; }
+  .sw { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border: 1px solid #555; vertical-align: -1px; }
+  .props td:first-child { color: #555; width: 120px; }
+  .props td { padding: 4px 8px; }
+  .dialog { min-width: 0; }
+  .dialog .msg { display: flex; gap: 14px; align-items: flex-start; padding: 16px 16px 10px; background: #ece9d8; line-height: 1.45; }
+  .dialog .msg svg { width: 32px; height: 32px; flex: none; }
+  .dialog .btns { display: flex; justify-content: center; padding: 6px 0 12px; background: #ece9d8; }
+  .notepad .body { border: 1px solid #7f9db9; }
+  .notepad .content { font: 13px "Lucida Console", "Courier New", monospace; white-space: pre-wrap; padding: 4px 6px; line-height: 1.35; }
+  .skill { margin: 8px 0 12px; }
+  .meter { height: 17px; width: 280px; margin-top: 3px; padding: 2px; border: 1px solid #686868; border-radius: 3px; background: #fff; display: flex; gap: 2px; }
+  .meter i { width: 8px; border-radius: 1px; background: linear-gradient(#b4f0aa, #2fb51f 40%, #35c427 60%, #a3ea98); }
+
+  /* XP-style scrollbars */
+  .content::-webkit-scrollbar, .side::-webkit-scrollbar { width: 17px; height: 17px; }
+  .content::-webkit-scrollbar-track { background: #f3f2ec; border-left: 1px solid #eeede5; }
+  .content::-webkit-scrollbar-thumb { border: 1px solid #fff; border-radius: 3px; background: linear-gradient(90deg, #c8d6fb, #bcd0fa 50%, #b0c6f8); box-shadow: 0 0 0 1px #9eb4e9 inset; }
+  .side::-webkit-scrollbar { width: 0; }
+
+  /* ================= Taskbar ================= */
+  #taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: 30px; display: flex; align-items: center; z-index: 9999;
+    background: linear-gradient(#1f2f86, #3168d5 3%, #4993e6 6%, #2157d7 10%, #2663e0 50%, #2663e0 90%, #1941a5); }
+  #start { height: 30px; padding: 0 22px 0 9px; display: flex; align-items: center; gap: 5px; color: #fff; cursor: var(--hand, pointer);
+    font: italic bold 19px "Trebuchet MS", sans-serif; text-shadow: 1px 1px 2px #1a3d0f; letter-spacing: .5px;
+    border-radius: 0 12px 12px 0; background: linear-gradient(#3b8f3b, #5ec15c 8%, #3faa3d 40%, #36a333 85%, #2a7a2a); box-shadow: inset -3px 0 4px rgba(0,0,0,.25), inset 0 1px 1px rgba(255,255,255,.4); }
+  #start:hover { filter: brightness(1.08); }
+  #start.on { filter: brightness(.85); }
+  #start svg { width: 22px; height: 22px; filter: drop-shadow(1px 1px 1px rgba(0,0,0,.4)); }
+  #quick { display: flex; gap: 4px; padding: 0 8px 0 10px; border-right: 1px solid #1b3a99; height: 22px; align-items: center; }
+  #quick a { display: grid; }
+  #quick svg { width: 18px; height: 18px; }
+  #tasks { flex: 1; display: flex; gap: 3px; padding: 0 5px; overflow: hidden; }
+  .task { width: 160px; min-width: 0; height: 24px; padding: 0 8px; display: flex; align-items: center; gap: 5px; color: #fff; border-radius: 3px; cursor: var(--hand, pointer); overflow: hidden; white-space: nowrap;
+    background: linear-gradient(#5a9cf8, #3c81f3 15%, #3c81f3 85%, #2f6ee0); box-shadow: inset 0 0 0 1px #1c4fb3, inset 1px 1px rgba(255,255,255,.35); }
+  .task span { overflow: hidden; text-overflow: ellipsis; }
+  .task:hover { filter: brightness(1.1); }
+  .task.active { background: #1e52b7; box-shadow: inset 0 0 0 1px #10398a, inset 1px 1px 2px rgba(0,0,0,.5); }
+  #tray { height: 30px; padding: 0 10px; display: flex; align-items: center; gap: 6px; color: #fff; border-left: 1px solid #092e8a; box-shadow: inset 1px 0 1px #18bbff;
+    background: linear-gradient(#0c59b9, #139ee9 5%, #18b9f6 10%, #13a0eb 50%, #0f8ad9 95%); }
+  #tray svg { width: 16px; height: 16px; }
+  #clock { margin-left: 4px; }
+
+  /* Balloon tip */
+  #balloon { position: fixed; right: 10px; bottom: 40px; width: 290px; z-index: 10001; padding: 8px 10px 10px; background: #ffffe1; border: 1px solid #000; border-radius: 8px; box-shadow: 2px 2px 5px rgba(0,0,0,.35); display: none; }
+  #balloon::after { content: ""; position: absolute; right: 36px; bottom: -14px; border: 7px solid transparent; border-top: 7px solid #ffffe1; border-right: 7px solid #ffffe1; }
+  #balloon::before { content: ""; position: absolute; right: 35px; bottom: -16px; border: 8px solid transparent; border-top: 8px solid #000; border-right: 8px solid #000; }
+  #balloon h5 { margin: 0 0 5px; display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  #balloon h5 b { flex: 1; }
+  #balloon .x { width: 14px; height: 14px; border: 1px solid #888; border-radius: 2px; text-align: center; line-height: 11px; cursor: var(--hand, pointer); background: #fff; }
+  #balloon p { margin: 0; line-height: 1.45; }
+
+  /* Context menu & start menu */
+  #ctx { position: fixed; z-index: 20000; min-width: 170px; padding: 2px; background: #fff; border: 1px solid #aca899; box-shadow: 2px 2px 3px rgba(0,0,0,.35); display: none; }
+  #ctx div { padding: 3px 20px; display: flex; justify-content: space-between; }
+  #ctx div:hover { background: #316ac5; color: #fff; }
+  #ctx div.off { color: #aca899; } #ctx div.off:hover { background: none; color: #aca899; }
+  #ctx hr { border: 0; border-top: 1px solid #aca899; margin: 3px 1px; }
+
+  #startmenu { position: fixed; left: 0; bottom: 30px; width: 400px; z-index: 10000; display: none; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 2px -1px 8px rgba(0,0,0,.5); background: #fff; border: 1px solid #0b3eaf; }
+  #startmenu.open { display: block; }
+  #startmenu header { display: flex; align-items: center; gap: 8px; padding: 6px 8px; height: 62px; color: #fff; font: bold 15px "Trebuchet MS"; text-shadow: 1px 1px #0f1089;
+    background: linear-gradient(#1868ce, #0e60cb 12%, #0e60cb 88%, #3c8ff0); }
+  #startmenu header .avatar { width: 46px; height: 46px; border-width: 2px; }
+  #startmenu .cols { display: flex; position: relative; }
+  #startmenu .cols::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #f99736 50%, transparent); }
+  #startmenu .col { flex: 1; padding: 6px 1px; }
+  #startmenu .col.r { background: #d3e5fa; border-left: 1px solid #95bdee; }
+  #startmenu .item { display: flex; align-items: center; gap: 8px; padding: 4px 7px; cursor: var(--hand, pointer); color: #000; text-decoration: none; }
+  #startmenu .item svg { width: 28px; height: 28px; }
+  #startmenu .col.r .item { color: #0a246a; } #startmenu .col.r .item svg { width: 22px; height: 22px; }
+  #startmenu .item b { display: block; } #startmenu .item small { color: #888; }
+  #startmenu .item:hover { background: #316ac5; color: #fff; } #startmenu .item:hover small { color: #dde; }
+  #startmenu .all { border-top: 1px solid #ddd; margin-top: 6px; padding-top: 8px; justify-content: center; font-weight: bold; }
+  #startmenu .all i { width: 18px; height: 18px; border-radius: 3px; background: linear-gradient(135deg, #7bd36b, #2a9a1c); color: #fff; font: bold 12px/18px Tahoma; text-align: center; font-style: normal; }
+  #startmenu footer { display: flex; justify-content: flex-end; gap: 6px; padding: 7px 8px; color: #fff; background: linear-gradient(#4282d6, #3b75cf 50%, #1b4fb7); }
+  #startmenu footer span { display: flex; align-items: center; gap: 5px; padding: 2px 6px; cursor: var(--hand, pointer); border-radius: 3px; }
+  #startmenu footer span:hover { background: rgba(255,255,255,.18); }
+  #startmenu footer svg.fi { width: 22px; height: 22px; }
+  #startmenu footer i { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #fff; display: grid; place-items: center; font-style: normal; font-weight: bold; }
+
+  /* ===== Battery Trader.exe ===== */
+  .app .content { padding: 10px 12px; background: #ece9d8; }
+  fieldset { border: 1px solid #d0d0bf; border-radius: 4px; margin: 0 0 8px; padding: 6px 10px 8px; background: #f7f6ef; }
+  legend { color: #0046d5; padding: 0 3px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .row label { display: flex; align-items: center; gap: 5px; }
+  select, input[type=number] { font: 11px Tahoma; border: 1px solid #7f9db9; padding: 1px 2px; background: #fff; }
+  input[type=number] { width: 52px; }
+  .xpbtn { font: 11px Tahoma; min-width: 75px; height: 23px; padding: 0 10px; border: 1px solid #003c74; border-radius: 3px; cursor: var(--hand, pointer);
+    background: linear-gradient(#fff, #ecebe6 86%, #d6d0c5); box-shadow: inset -1px -1px #c9c6ba, inset 1px 1px #fff; }
+  .xpbtn:hover { box-shadow: inset 0 0 0 2px #f8b330, inset -1px -1px #c9c6ba; }
+  .xpbtn.def { box-shadow: inset 0 0 0 1px #8fb4f0, inset -1px -1px #c9c6ba; font-weight: bold; }
+  .chart { background: #fff; border: 1px solid #7f9db9; height: 210px; position: relative; }
+  .chart svg { width: 100%; height: 100%; display: block; }
+  .legend { display: flex; gap: 14px; margin: 5px 0 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border: 1px solid #555; }
+  .result { display: flex; gap: 10px; margin-top: 8px; }
+  .result > div { flex: 1; }
+  .big { font: bold 26px "Trebuchet MS"; color: #1e7b12; }
+  .big.neg { color: #b3261e; }
+  .tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #7f9db9; }
+  .tbl th { text-align: left; font-weight: normal; padding: 2px 6px; background: linear-gradient(#fff, #ebeadb); border-bottom: 1px solid #c5c2b2; border-right: 1px solid #d6d3c3; }
+  .tbl td { padding: 2px 6px; border-bottom: 1px solid #f0efe8; }
+  .tbl tr.best td { background: #fff8c6; font-weight: bold; }
+  .progress { height: 16px; border: 1px solid #686868; border-radius: 3px; padding: 1px; background: #fff; display: none; margin-top: 6px; }
+  .progress div { height: 100%; width: 0; background: repeating-linear-gradient(90deg, #2fb51f 0 8px, transparent 8px 10px); transition: width .7s linear; }
+  .note { color: #555; font-size: 10.5px; margin-top: 6px; }
+
+  @media (max-width: 640px) {
+    .side, .toolbar, #quick { display: none; }
+    .win { min-width: 0; }
+    #startmenu { width: 100%; }
+    #welcome .left h1 { font-size: 34px; }
+    #welcome .mid { flex-direction: column; justify-content: center; gap: 30px; }
+    #welcome .left { text-align: center; padding: 0; flex: none; } #welcome .split { display: none; } #welcome .right { flex: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= Shared icons (SVG symbols) ================= -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="fBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc84"/><stop offset="1" stop-color="#d9a72a"/></linearGradient>
+    <linearGradient id="fFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#fbd65a"/><stop offset="1" stop-color="#e9b32c"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dde4ee"/></linearGradient>
+    <radialGradient id="gBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b9f0a6"/><stop offset=".45" stop-color="#4cb83a"/><stop offset="1" stop-color="#1f7a16"/></radialGradient>
+    <radialGradient id="bBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#cfe2ff"/><stop offset=".5" stop-color="#4a8ae8"/><stop offset="1" stop-color="#1846a8"/></radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8af0"/><stop offset=".6" stop-color="#7ab8f5"/><stop offset=".6" stop-color="#58b030"/><stop offset="1" stop-color="#2f7d12"/></linearGradient>
+  </defs>
+  <symbol id="folder" viewBox="0 0 48 48">
+    <path d="M3 9h15l4 4h23v27H3z" fill="url(#fBack)" stroke="#b07f10"/>
+    <rect x="8" y="12" width="32" height="20" fill="#fff" stroke="#c9c9c9"/>
+    <path d="M3 18h42l-3 22H5z" fill="url(#fFront)" stroke="#c4911a"/>
+    <path d="M5 20h38" stroke="#fffbe0" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="doc" viewBox="0 0 48 48">
+    <path d="M10 4h20l9 9v31H10z" fill="url(#paper)" stroke="#7a8aa5"/>
+    <path d="M30 4v9h9" fill="#cfd8e6" stroke="#7a8aa5"/>
+    <g stroke="#6b8bc7" stroke-width="2"><path d="M15 20h18M15 25h18M15 30h18M15 35h12"/></g>
+  </symbol>
+  <symbol id="pdf" viewBox="0 0 48 48">
+    <path d="M10 4h20l9 9v31H10z" fill="url(#paper)" stroke="#7a8aa5"/>
+    <path d="M30 4v9h9" fill="#cfd8e6" stroke="#7a8aa5"/>
+    <rect x="5" y="24" width="27" height="12" rx="2" fill="#d42a1c"/>
+    <text x="18.5" y="33.5" font-size="9" font-family="Tahoma" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 48 48">
+    <rect x="4" y="11" width="40" height="27" rx="2" fill="#fdfdf6" stroke="#8a8a7a"/>
+    <path d="M4 12l20 15 20-15" fill="none" stroke="#c0392b" stroke-width="2"/>
+  </symbol>
+  <symbol id="computer" viewBox="0 0 48 48">
+    <rect x="5" y="5" width="38" height="28" rx="3" fill="#e0e3ea" stroke="#6d7585"/>
+    <rect x="9" y="9" width="30" height="20" fill="url(#screen)"/>
+    <path d="M17 34h14l4 8H13z" fill="#c4c9d3" stroke="#6d7585"/>
+    <rect x="10" y="42" width="28" height="3" rx="1" fill="#9aa1ad"/>
+  </symbol>
+  <symbol id="bin" viewBox="0 0 48 48">
+    <path d="M11 12h26l-3 32H14z" fill="#e7f0f8" stroke="#6d8bb0"/>
+    <ellipse cx="24" cy="12" rx="14" ry="4" fill="#cfe0f0" stroke="#6d8bb0"/>
+    <g stroke="#8fb0d3" stroke-width="2"><path d="M18 17l2 24M24 17v24M30 17l-2 24"/></g>
+    <path d="M20 26l4-5 4 5h-3v6h-2v-6z" fill="#3aa34a"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 48 48">
+    <rect x="6" y="8" width="36" height="32" rx="3" fill="#fff8d8" stroke="#b49a3a"/>
+    <path d="M24 13l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z" fill="#f6b91a" stroke="#c07a00"/>
+  </symbol>
+  <symbol id="battery" viewBox="0 0 48 48">
+    <rect x="7" y="12" width="32" height="24" rx="3" fill="#f4f4f4" stroke="#444" stroke-width="2"/>
+    <rect x="39" y="19" width="4" height="10" rx="1" fill="#444"/>
+    <rect x="10" y="15" width="18" height="18" rx="1" fill="#3fbf2a"/>
+    <path d="M26 14l-6 11h5l-3 10 9-13h-5l3-8z" fill="#ffd21f" stroke="#8a6d00" stroke-width="1"/>
+  </symbol>
+  <symbol id="userpic" viewBox="0 0 48 48">
+    <linearGradient id="upSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7fe0"/><stop offset="1" stop-color="#bfe0ff"/></linearGradient>
+    <radialGradient id="upBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6ff9a"/><stop offset=".6" stop-color="#d5e62a"/><stop offset="1" stop-color="#9fb012"/></radialGradient>
+    <rect width="48" height="48" fill="url(#upSky)"/>
+    <path d="M0 36 L48 32 V48 H0Z" fill="#3c8f2a"/><path d="M0 40 L48 36" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+    <ellipse cx="25" cy="41" rx="10" ry="2.2" fill="#000" opacity=".25"/>
+    <circle cx="25" cy="22" r="13" fill="url(#upBall)" stroke="#8a9a10" stroke-width=".8"/>
+    <path d="M14 14 q8 8 0 17 M36 13 q-8 9 0 18" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="err" viewBox="0 0 32 32">
+    <radialGradient id="errG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a85"/><stop offset=".55" stop-color="#e4321b"/><stop offset="1" stop-color="#a5150a"/></radialGradient>
+    <circle cx="16" cy="16" r="14" fill="url(#errG)" stroke="#8b1208"/>
+    <path d="M10.5 10.5l11 11M21.5 10.5l-11 11" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="xls" viewBox="0 0 48 48">
+    <path d="M10 4h20l9 9v31H10z" fill="url(#paper)" stroke="#5f7a5f"/><path d="M30 4v9h9" fill="#d7e6d7" stroke="#5f7a5f"/>
+    <rect x="5" y="20" width="20" height="18" rx="2" fill="#1f8a3a"/><path d="M10 24l10 10M20 24L10 34" stroke="#fff" stroke-width="2.4"/>
+    <g stroke="#8fb88f"><path d="M28 22h8M28 27h8M28 32h8M28 37h8"/></g>
+  </symbol>
+  <symbol id="wdoc" viewBox="0 0 48 48">
+    <path d="M10 4h20l9 9v31H10z" fill="url(#paper)" stroke="#5f6f9a"/><path d="M30 4v9h9" fill="#d5dcf0" stroke="#5f6f9a"/>
+    <rect x="5" y="20" width="20" height="18" rx="2" fill="#2b57b5"/><text x="15" y="34" font-size="13" font-family="Times New Roman" font-weight="bold" fill="#fff" text-anchor="middle">W</text>
+    <g stroke="#8ea2d6"><path d="M28 22h8M28 27h8M28 32h8M28 37h8"/></g>
+  </symbol>
+  <symbol id="keyic" viewBox="0 0 24 24">
+    <linearGradient id="keyBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc35a"/><stop offset="1" stop-color="#e07a12"/></linearGradient>
+    <rect x=".5" y=".5" width="23" height="23" rx="4" fill="url(#keyBg)" stroke="#fff"/>
+    <circle cx="8" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.5 12H19v3M16 12v2.5" stroke="#fff" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="power" viewBox="0 0 24 24">
+    <linearGradient id="pwBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f27a5a"/><stop offset="1" stop-color="#c3300f"/></linearGradient>
+    <rect x=".5" y=".5" width="23" height="23" rx="4" fill="url(#pwBg)" stroke="#fff"/>
+    <path d="M8 7.5a6 6 0 1 0 8 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M12 5v7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="flag" viewBox="0 0 24 24">
+    <path d="M2 5q4-2.2 9 0v8q-5-2.2-9 0z" fill="#f35325"/><path d="M12 5q5 2.2 10 0v8q-5 2.2-10 0z" fill="#81bc06"/>
+    <path d="M2 14q4-2.2 9 0v7q-5-2.2-9 0z" fill="#05a6f0"/><path d="M12 14q5 2.2 10 0v7q-5 2.2-10 0z" fill="#ffba08"/>
+  </symbol>
+  <symbol id="back" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gBall)" stroke="#1a6b14"/><path d="M13 6l-6 6 6 6M7 12h11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="fwd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gBall)" stroke="#1a6b14"/><path d="M11 6l6 6-6 6M17 12H6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><use href="#folder" width="24" height="24"/><path d="M12 7l-5 5h3v5h4v-5h3z" fill="#1f7a16" stroke="#fff" stroke-width=".8"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#cfe7ff" stroke="#3c5f99" stroke-width="2"/><path d="M14.5 14.5l6 6" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="tree" viewBox="0 0 24 24"><use href="#folder" width="24" height="24"/><path d="M4 4v14h6M4 10h6" stroke="#555" fill="none"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#bBall)" stroke="#1846a8"/><rect x="10.6" y="10" width="2.8" height="8" rx="1" fill="#fff"/><circle cx="12" cy="6.8" r="1.7" fill="#fff"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#e8e8e8" stroke="#555"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" fill="none" stroke-width="1.6"/></symbol>
+  <symbol id="speakerOff" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#e8e8e8" stroke="#555"/><path d="M15 8l7 8M22 8l-7 8" stroke="#e0301e" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="net" viewBox="0 0 24 24"><rect x="2" y="4" width="12" height="9" rx="1" fill="#cfe7ff" stroke="#444"/><rect x="10" y="10" width="12" height="9" rx="1" fill="#cfe7ff" stroke="#444"/><path d="M6 13v4h4" stroke="#444" fill="none"/></symbol>
+</svg>
+
+<!-- ================= Boot screen ================= -->
+<div id="boot" title="Click to skip">
+  <div class="logo"><svg><use href="#flag"/></svg><span>Martin<sup>xp</sup></span></div>
+  <div class="ed">CV Edition</div>
+  <div class="bar"><span></span><span></span><span></span></div>
+  <div class="foot"><span>Copyright © Martin Pazdera</span><span>Click to skip</span></div>
+</div>
+
+<!-- ================= Welcome / log-on screen ================= -->
+<div id="welcome" style="display:none">
+  <div class="top"></div>
+  <div class="mid">
+    <div class="left"><h1>welcome</h1><p id="welcomeMsg">To begin, click your user name</p></div>
+    <div class="split"></div>
+    <div class="right">
+      <div class="user" id="userTile"><div class="avatar"><svg><use href="#userpic"/></svg></div><div><b>Martin Pazdera</b><small>Data engineer &amp; AI agent developer</small></div></div>
+    </div>
+  </div>
+  <div class="bot">After you log on, double-click a folder to read my CV.</div>
+</div>
+
+<!-- ================= Desktop ================= -->
+<div id="desktop">
+  <!-- Wallpaper: sky, procedural clouds and a grassy hill, all drawn in SVG -->
+  <svg id="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a44c0"/><stop offset=".3" stop-color="#2b78e2"/>
+        <stop offset=".55" stop-color="#7fb6f2"/><stop offset=".68" stop-color="#cfe5fb"/>
+      </linearGradient>
+      <linearGradient id="cloudFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="cloudMask"><rect width="1600" height="1000" fill="url(#cloudFade)"/></mask>
+      <filter id="clouds" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".0022 .0075" numOctaves="6" seed="11"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.6 0 0 0 -1.75"/>
+        <feGaussianBlur stdDeviation="1.2"/>
+      </filter>
+      <radialGradient id="grass" cx=".38" cy=".02" r="1.05" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#a9e05a"/><stop offset=".18" stop-color="#7cc935"/>
+        <stop offset=".45" stop-color="#4a9e1c"/><stop offset=".75" stop-color="#2f7b10"/><stop offset="1" stop-color="#1d5a08"/>
+      </radialGradient>
+      <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fae4e"/><stop offset="1" stop-color="#3f8526"/></linearGradient>
+      <filter id="grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9 .22" numOctaves="2" seed="3"/>
+        <feColorMatrix values="0 0 0 0 .05  0 0 0 0 .2  0 0 0 0 0  0 0 0 -1.6 1.05"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+      <path id="hill" d="M-60 700 C120 575 420 455 760 492 C1010 520 1180 596 1400 606 C1500 610 1580 604 1660 598 V1000 H-60Z"/>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <rect width="1600" height="1000" filter="url(#clouds)" mask="url(#cloudMask)"/>
+    <path d="M-60 650 C300 600 560 612 860 598 C1150 585 1380 552 1660 566 V1000 H-60Z" fill="url(#farHill)"/>
+    <use href="#hill" fill="url(#grass)"/>
+    <use href="#hill" filter="url(#grain)" opacity=".55"/>
+    <path d="M120 600 C300 520 520 470 760 494 C1000 518 1180 592 1400 604" stroke="#e9ffb8" stroke-width="10" fill="none" opacity=".35" filter="url(#soft)"/>
+  </svg>
+  <div id="icons"></div>
+  <div id="selbox"></div>
+</div>
+
+<div id="ctx">
+  <div data-ctx="arrange">Arrange Icons</div>
+  <div data-ctx="refresh">Refresh</div>
+  <hr>
+  <div data-ctx="cv">Open CV (PDF)</div>
+  <div data-ctx="mail">E-mail Martin</div>
+  <hr>
+  <div data-ctx="about">Properties</div>
+</div>
+
+<div id="startmenu">
+  <header><div class="avatar"><svg><use href="#userpic"/></svg></div>Martin Pazdera</header>
+  <div class="cols">
+    <div class="col">
+      <a class="item" href="Martin_Pazdera_CV.pdf" target="_blank"><svg><use href="#pdf"/></svg><div><b>My CV</b><small>PDF document</small></div></a>
+      <a class="item" href="mailto:martinpazdera321@gmail.com"><svg><use href="#mail"/></svg><div><b>E-mail</b><small>Write to me</small></div></a>
+      <div style="border-top:1px solid #ddd;margin:4px 6px"></div>
+      <div id="smLeft"></div>
+      <div class="item all" id="allProg">All Programs <i>▸</i></div>
+    </div>
+    <div class="col r" id="smRight"></div>
+  </div>
+  <footer><span id="logoff"><svg class="fi"><use href="#keyic"/></svg>Log Off</span><span id="turnoff"><svg class="fi"><use href="#power"/></svg>Turn Off Computer</span></footer>
+</div>
+
+<div id="balloon">
+  <h5><svg class="i"><use href="#info"/></svg><b>Welcome to Martin's CV</b><span class="x" id="balloonX">×</span></h5>
+  <p>Double-click a folder on the desktop to open it. Everything is also in the <b>start</b> menu. Click the speaker to turn sounds off.</p>
+</div>
+
+<div id="taskbar">
+  <div id="start"><svg><use href="#flag"/></svg>start</div>
+  <div id="quick">
+    <a href="Martin_Pazdera_CV.pdf" target="_blank" title="My CV (PDF)"><svg><use href="#pdf"/></svg></a>
+    <a href="mailto:martinpazdera321@gmail.com" title="E-mail Martin"><svg><use href="#mail"/></svg></a>
+  </div>
+  <div id="tasks"></div>
+  <div id="tray"><svg><use href="#net"/></svg><svg id="traySound" style="cursor:var(--hand, pointer)"><use href="#speaker"/></svg><svg id="trayInfo" style="cursor:var(--hand, pointer)"><use href="#info"/></svg><span id="clock"></span></div>
+</div>
+
+<!-- ================= Window contents ================= -->
+<template id="t-about">
+  <h2><div class="avatar" style="width:48px;height:48px"><svg><use href="#userpic"/></svg></div>Martin Pazdera</h2>
+  <p><b>Data engineer and AI agent developer</b> based in Prague.</p>
+  <p>At Oracle (New York) I built ETL pipelines and designed data storage. I run
+  <b>Apexraptor Aviation</b> — a SaaS for inventory and real store-earnings tracking with 3D
+  visualization, an AI agent for invoice payments and an AI agent for email management.</p>
+  <p>I work with Python, JavaScript, SQL, Scala and iOS interfaces, and lately with energy markets:
+  forecasting day-ahead power prices and trading batteries against them.</p>
+  <p>Languages: Czech (native), English C1, German B1, Japanese (beginner).</p>
+</template>
+
+<template id="t-skills">
+  <h2>Skills</h2>
+  <div class="skill"><b>Cloud &amp; DB</b> — Oracle, PostgreSQL, SQL, MS Azure<div class="meter" data-n="22"></div></div>
+  <div class="skill"><b>Data &amp; Integration</b> — Apache Kafka, ZooKeeper, MQTT, REST API, API Gateway, webhooks, MQ, ESB, ETL<div class="meter" data-n="24"></div></div>
+  <div class="skill"><b>AI &amp; Agents</b> — AI agents, Claude, AI workflow automation, image &amp; video generation<div class="meter" data-n="25"></div></div>
+  <div class="skill"><b>Development</b> — Python, JavaScript, Scala, iOS interfaces, terminal tools, ML fundamentals, Big Data<div class="meter" data-n="21"></div></div>
+  <div class="skill"><b>Analytics</b> — Power BI, Excel / Google Sheets<div class="meter" data-n="19"></div></div>
+</template>
+
+<template id="t-education">
+  <h2>Education</h2>
+  <h3>Software Engineering and Big Data</h3>Master's programme — AI, algorithms, Big Data, IoT, software development.
+  <h3>Operations Technician</h3>Akademie řemesel Praha — secondary school with maturita, <b>Student of the Year</b> award.
+  <h3>Big Data Analysis</h3>Unicorn University — part-time study (not completed).
+</template>
+
+<template id="t-contact">
+  <h2>Contact</h2>
+  <table class="tbl props">
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Name</td><td>Martin Pazdera</td></tr>
+    <tr><td>Location</td><td>Prague, Czech Republic</td></tr>
+    <tr><td>E-mail</td><td><a href="mailto:martinpazdera321@gmail.com">martinpazdera321@gmail.com</a></td></tr>
+    <tr><td>CV</td><td><a href="Martin_Pazdera_CV.pdf" target="_blank">Martin_Pazdera_CV.pdf</a> (53 KB)</td></tr>
+    <tr><td>Languages</td><td>Czech, English (C1), German (B1), Japanese (beginner)</td></tr>
+    <tr><td>Driving licence</td><td>B</td></tr>
+  </table>
+</template>
+
+
+<template id="t-trader">
+  <fieldset><legend>Market</legend><div class="row">
+    <label>Zone <select data-f="zone"><option value="CZ">Czechia (CZ)</option><option value="DE">Germany (DE/LU)</option><option value="AT">Austria (AT)</option><option value="PL">Poland (PL)</option></select></label>
+    <label>Day <select data-f="day"></select></label>
+  </div></fieldset>
+  <fieldset><legend>Battery</legend><div class="row">
+    <label>Size <input type="number" data-f="cap" value="1" min="0.5" max="10" step="0.5"> MWh</label>
+    <label>Power <input type="number" data-f="pow" value="0.5" min="0.25" max="10" step="0.25"> MW</label>
+    <label>Round-trip efficiency <input type="number" data-f="eff" value="88" min="50" max="100" step="1"> %</label>
+    <label>Wear <input type="number" data-f="wear" value="10" min="0" max="100" step="1"> €/MWh</label>
+    <button class="xpbtn def" data-f="run">Run</button>
+    <button class="xpbtn" data-f="month">Whole month</button>
+  </div><div class="progress"><div></div></div></fieldset>
+  <div class="chart"><svg data-f="chart"></svg></div>
+  <div class="legend"><span><i style="background:#3fbf2a"></i>Charge (buy)</span><span><i style="background:#e0452b"></i>Discharge (sell)</span><span><i style="background:#9db3dc"></i>Idle</span></div>
+  <div class="result">
+    <div><div>Profit for this day</div><div class="big" data-f="profit">–</div><div data-f="blocks"></div></div>
+    <div><table class="tbl" data-f="zones"></table></div>
+  </div>
+  <div class="note">Real hourly day-ahead prices (Energy-Charts, Fraunhofer ISE, CC BY 4.0). Same dynamic-programming optimizer as my Scala project, ported to JavaScript: the battery starts and ends the day empty, losses are split between charging and selling, wear is paid on every MWh sold.</div>
+</template>
+
+<script src="prices.js"></script>
+<script>
+// ================= Data =================
+const jobs = [
+  { file: "Apexraptor_Aviation.txt", title: "Founder & AI Agent Developer — Apexraptor Aviation s.r.o., Prague", when: "01/2024 – 12/2025", points: [
+    "SaaS for inventory management and tracking a store's real earnings, including 3D visualization; cloud environment, relational databases.",
+    "AI solution for an Airbnb client in Prague 1: automated payment of invoices and fee receipts instead of a traditional accountant.",
+    "AI email-management agent: reminds of unread and unanswered messages, ranks them by importance from email and contact history.",
+    "iOS interface, Python backend run from the terminal; products in live use by clients.",
+    "Agents tailored to each client's data and workflow; client training; acquisition, scoping, delivery, support."] },
+  { file: "Oracle_New_York.txt", title: "Data Engineer (Intern Program) — Oracle, New York, USA", when: "01/2023 – 03/2024", points: [
+    "ETL pipelines: extracting data from databases, applications, logs and APIs; cleaning, transforming and loading into the target store.",
+    "Designed data storage and a data warehouse for fast queries and well-organized data.",
+    "Ensured data reliability: consistency, quality checks and correct loading across sources."] },
+  { file: "Husa_na_skateboardu.txt", title: "Data & Integration (remote) — Husa na skateboardu", when: "2024 – 2025", points: [
+    "Data pipeline: sales data from MDB, DEX, Nayax, Televend and IoT telemetry (MQTT) via Apache Kafka, REST API and API Gateway into PostgreSQL.",
+    "Program for monthly data evaluation and finding products suitable for further sale."] },
+  { file: "Crocodile_Payments.txt", title: "Payment Data Analysis (remote) — Crocodile (Bageterie Boulevard)", when: "2025", points: [
+    "Transfer and processing of card payments (MasterCard) via MDB, Nayax/Televend, APIs and webhooks.",
+    "Analysis of top-selling products and peak sales periods."] },
+  { file: "Metro_Line_D.txt", title: "Site Manager — Metrostav & Strabag, exploratory drilling, Metro Line D", when: "2022 – 2023", points: [
+    "First exploratory boreholes for Prague Metro Line D; led the work crew and organized on-site work.",
+    "Responsible for progress, team coordination and deadlines on the assigned section."] },
+  { file: "VP_Construction.txt", title: "Crew Leader (weekend work) — VP Construction", when: "2022 – 2023", points: [
+    "Led my own crew on subcontracted jobs: demolition, renovation, plumbing, repairs."] },
+];
+const projects = [
+  { file: "Battery Trader.exe", icon: "battery", app: "trader" },
+  { file: "EU_Power_Prices.txt", title: "EU Power Prices — forecasting & battery trading (Scala 3)", points: [
+    "Fetches European day-ahead electricity prices for CZ, DE/LU, AT and PL in parallel.",
+    "Battery trading simulator: the most profitable charge/discharge plan incl. round-trip losses and wear cost (try Battery Trader.exe!).",
+    "Daily forecasting with LEAR models, model mixing and significance tests; fundamental model from residual load.",
+    "History collector: prices plus load, solar and wind for every 15-minute slot."] },
+  { file: "Daily_Agents.txt", title: "Daily Agents — morning briefing on Telegram", points: [
+    "Three agents that run every morning on GitHub Actions, even when my laptop is off.",
+    "News digest: the 5 most important defense stories + 5 interesting facts, only from real RSS feeds, with links.",
+    "Email check: which emails need my answer, sorted by importance, with deadline and next step (read-only inbox).",
+    "AI jobs: new remote AI / ML job offers posted to a Telegram channel."] },
+  { file: "Property_Deals.txt", title: "CZ Property Deals — daily email with the best commercial listings", points: [
+    "Collects commercial property for sale from Czech portals and bailiff auctions every morning.",
+    "Filters, removes duplicates across portals, compares with yesterday (new listings and price cuts only).",
+    "Scores the deals and emails the best 20, each with one line saying why."] },
+  { file: "Lead_Agent.txt", title: "Lead Agent — finds businesses that need a better website", points: [
+    "Finds Prague-area businesses with weak websites and scores them 1–10.",
+    "Writes a personal Czech opening line for each lead; exports to CSV, with tests."] },
+  { file: "Spaceship_Portfolio.txt", title: "Spaceship Portfolio — a 3D portfolio in Three.js", points: [
+    "A personal portfolio as a spaceship cockpit: hologram projectors open Projects, About, Experience and Contact.",
+    "Stars, nebula and a ringed planet drawn on canvas, bloom glow, works on phones."] },
+  { file: "Stavdesk.txt", title: "Stavdesk — cited Q&A for Czech construction law", points: [
+    "Knowledge layer that answers construction-law questions only from real sources, with a citation for every claim.",
+    "Says \"I don't know\" when there is no source; a second pass verifies each answer."] },
+  { file: "Robotic_Arm.txt", title: "Robotic arm", points: ["Hardware hobby project."] },
+  { file: "Tamagotchi_Keychain.txt", title: "Digital keychain", points: ["A Tamagotchi-style keychain with an OLED display."] },
+];
+const other = [
+  { file: "Charity.txt", title: "Charity", points: ["Marathon in support of sick and disabled children.", "Charity cycling ride with Škoda Auto and their team."] },
+  { file: "Interests.txt", title: "Interests & self-study", points: ["Micro-pen drawing (micro art), tennis, sport.", "Self-study: philosophy, the human body, synthetic heart research, the da Vinci surgical system."] },
+];
+const binFiles = [
+  { file: "invoices_FINAL_v7.xls", icon: "xls", msg: "This file was replaced by an AI agent that pays the invoices itself." },
+  { file: "manual_bookkeeping.doc", icon: "wdoc", msg: "This task has been automated. There is nothing left to open." },
+  { file: "unread_emails_todo.doc", icon: "wdoc", msg: "An AI agent now sorts these emails by importance." },
+];
+const folders = [
+  { key: "about",      label: "About Me",    icon: "computer", path: "C:\\Martin" },
+  { key: "experience", label: "Experience",  icon: "folder",   path: "C:\\Martin\\Experience", files: jobs },
+  { key: "projects",   label: "Free Time Projects", icon: "folder", path: "C:\\Martin\\Free Time Projects", files: projects },
+  { key: "trader",     label: "Battery Trader.exe", icon: "battery", app: "trader" },
+  { key: "skills",     label: "Skills",      icon: "star",     path: "C:\\Martin\\Skills" },
+  { key: "education",  label: "Education",   icon: "folder",   path: "C:\\Martin\\Education" },
+  { key: "other",      label: "Other",       icon: "folder",   path: "C:\\Martin\\Other",      files: other },
+  { key: "contact",    label: "Contact",     icon: "mail",     path: "C:\\Martin\\Contact" },
+  { key: "cv",         label: "CV.pdf",      icon: "pdf",      href: "Martin_Pazdera_CV.pdf" },
+  { key: "bin",        label: "Recycle Bin", icon: "bin",      path: "Recycle Bin", files: binFiles },
+];
+
+// ================= Helpers =================
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const svg = name => `<svg><use href="#${name}"/></svg>`;
+const touch = matchMedia("(pointer: coarse)").matches;   // phones open on one tap
+
+function iconEl(label, icon, onOpen) {
+  const el = document.createElement("div");
+  el.className = "icon";
+  el.innerHTML = `${svg(icon)}<span>${label}</span>`;
+  el.addEventListener("pointerdown", e => e.stopPropagation());
+  el.addEventListener("click", e => {
+    e.stopPropagation();
+    $$(".icon.sel", el.parentElement).forEach(i => i.classList.remove("sel"));
+    el.classList.add("sel");
+    if (touch) onOpen();
+  });
+  el.addEventListener("dblclick", onOpen);
+  return el;
+}
+
+// ================= Mouse pointers =================
+// Classic arrow, pointing hand and "working in background" (arrow + hourglass),
+// drawn as small SVGs and installed as CSS custom cursors.
+(() => {
+  const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">${body}</svg>`;
+  const arrowPath = "M1 1V17.5L5 13.5L8 20L10.5 19L7.5 12.5H13Z";
+  const arrow = `<path d="${arrowPath}" transform="translate(1.5 1.5)" fill="#000" opacity=".3"/><path d="${arrowPath}" fill="#fff" stroke="#000" stroke-linejoin="miter"/>`;
+  const hand = `<g transform="translate(1 0)"><path d="M7 1.5c1 0 1.6.7 1.6 1.6V10c.4-1 2.6-1 2.8.3.4-1 2.6-1 2.8.3.5-.8 2.5-.6 2.6.8V17c0 2-.8 3.4-1.6 4.6V24H8.4v-2.2L3.8 16.4c-.9-1.2.5-2.7 1.8-1.8l.6.6V3.1c0-.9.5-1.6.8-1.6z" fill="#fff" stroke="#000" stroke-linejoin="round"/>
+    <path d="M11.4 10.4V15M14.2 10.9V15" stroke="#000"/></g>`;
+  const glass = `<g transform="translate(11 11)"><rect x="0" y="0" width="10" height="2" fill="#2a3fb0" stroke="#000" stroke-width=".6"/><rect x="0" y="14" width="10" height="2" fill="#2a3fb0" stroke="#000" stroke-width=".6"/>
+    <path d="M1 2h8c0 3-3 4-3 6s3 3 3 6H1c0-3 3-4 3-6S1 5 1 2z" fill="#fff" stroke="#000" stroke-width=".7"/><path d="M3 4h4l-2 3zM2.5 13.5h5L5 11z" fill="#e8b43a"/></g>`;
+  const url = (svg, x, y, fb) => `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y}, ${fb}`;
+  const root = document.documentElement.style;
+  root.setProperty("--arrow", url(wrap(arrow), 1, 1, "default"));
+  root.setProperty("--hand", url(wrap(hand), 8, 2, "pointer"));
+  root.setProperty("--busy", url(wrap(arrow + glass), 1, 1, "progress"));
+})();
+
+// ================= Sounds =================
+// All sounds are synthesized with the Web Audio API (no audio files):
+// oscillators -> envelope -> low-pass filter -> a little reverb.
+// Browsers only allow audio after the visitor clicks, so the first sound
+// is the startup chime on the welcome screen click.
+const Sound = (() => {
+  let ac, out, verb, muted = localStorage.getItem("muted") === "1";
+
+  function init() {
+    if (ac) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ac = new AC();
+    out = ac.createGain(); out.gain.value = .55; out.connect(ac.destination);
+    // Reverb: a convolver fed with 2.5 s of decaying noise
+    verb = ac.createConvolver();
+    const len = ac.sampleRate * 2.5, buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    verb.buffer = buf;
+    const wet = ac.createGain(); wet.gain.value = .35; verb.connect(wet); wet.connect(out);
+    return true;
+  }
+  const ok = () => !muted && init() && (ac.state === "suspended" ? ac.resume() : true);
+  const midi = n => 440 * Math.pow(2, (n - 69) / 12);
+
+  // One soft note: attack, hold, release; optional pitch glide
+  function note(freq, at, dur, { type = "sine", vol = .2, attack = .02, cut = 3500, glideTo } = {}) {
+    const t = ac.currentTime + at;
+    const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
+    f.type = "lowpass"; f.frequency.value = cut;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(f); f.connect(g); g.connect(out); g.connect(verb);
+    o.start(t); o.stop(t + dur + .05);
+  }
+  // A "pad" note = sine + slightly detuned triangle, slow attack
+  const pad = (n, at, dur, vol = .09) => { note(midi(n), at, dur, { vol, attack: .35 }); note(midi(n) * 1.003, at, dur, { type: "triangle", vol: vol * .6, attack: .35, cut: 2200 }); };
+  const bell = (n, at, dur = 1.2, vol = .12) => { note(midi(n), at, dur, { vol, attack: .005 }); note(midi(n) * 2.01, at, dur * .6, { vol: vol * .3, attack: .005 }); };
+
+  function noise(at, dur, { vol = .15, freq = 1800, q = .8 } = {}) {
+    const t = ac.currentTime + at, len = ac.sampleRate * dur;
+    const b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < .3 ? 1 : .2);
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = b; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(out); src.start(t);
+  }
+
+  return {
+    get muted() { return muted; },
+    toggle() { muted = !muted; localStorage.setItem("muted", muted ? "1" : "0"); if (!muted) this.click(); return muted; },
+    // Warm rising chord swell with a sparkle on top (~4 s)
+    startup() { if (!ok()) return;
+      [51, 58, 63, 67].forEach((n, i) => pad(n, i * .12, 3.2));
+      [68, 72, 75].forEach((n, i) => pad(n, 1.1 + i * .1, 2.6, .07));
+      [82, 87, 91, 94].forEach((n, i) => bell(n, 1.6 + i * .16, 1.8, .06));
+      pad(39, 0, 3.8, .1); },
+    // Falling chord, a little sad
+    shutdown() { if (!ok()) return;
+      [79, 75, 70, 63].forEach((n, i) => bell(n, i * .22, 1.6, .08));
+      [51, 58, 63].forEach(n => pad(n, .2, 2.4, .07)); },
+    logoff() { if (!ok()) return; [75, 70, 63].forEach((n, i) => bell(n, i * .18, 1.2, .09)); },
+    ding() { if (!ok()) return; bell(84, 0, 1, .14); bell(91, .09, 1.2, .1); },
+    error() { if (!ok()) return; [60, 64, 67].forEach(n => note(midi(n), 0, .7, { type: "triangle", vol: .09, attack: .005, cut: 1800 })); },
+    balloon() { if (!ok()) return; note(880, 0, .12, { vol: .12, attack: .003, glideTo: 1320 }); bell(88, .08, .6, .07); },
+    click() { if (!ok()) return; noise(0, .03, { vol: .25, freq: 3000, q: 1.5 }); },
+    minimize() { if (!ok()) return; note(900, 0, .18, { type: "triangle", vol: .08, glideTo: 300 }); },
+    maximize() { if (!ok()) return; note(300, 0, .18, { type: "triangle", vol: .08, glideTo: 900 }); },
+    recycle() { if (!ok()) return; for (let i = 0; i < 6; i++) noise(i * .045, .07, { vol: .2, freq: 1200 + Math.random() * 2500, q: 2 }); },
+  };
+})();
+
+// ================= Window manager =================
+let z = 10, offset = 0;
+const open = new Map();   // id -> { win, task }
+
+function focusWin(id) {
+  for (const [k, w] of open) {
+    const on = k === id && w.win.style.display !== "none";
+    w.win.classList.toggle("inactive", !on);
+    w.task.classList.toggle("active", on);
+  }
+  const w = open.get(id);
+  if (w) w.win.style.zIndex = ++z;
+}
+
+function explorerChrome(id, path, icon) {
+  const places = folders.filter(f => f.path && f.key !== id).slice(0, 6)
+    .map(f => `<a data-open="${f.key}"><svg class="i"><use href="#${f.icon}"/></svg>${f.label}</a>`).join("");
+  return {
+    top: `
+      <div class="toolbar">
+        <div class="tool" data-open="about"><svg><use href="#back"/></svg>Back</div>
+        <div class="tool dis"><svg><use href="#fwd"/></svg></div>
+        <div class="tool" data-open="about"><svg><use href="#up"/></svg></div>
+        <div class="sep"></div>
+        <div class="tool dis"><svg><use href="#search"/></svg>Search</div>
+        <div class="tool dis"><svg><use href="#tree"/></svg>Folders</div>
+      </div>
+      <div class="addr">Address <div class="field"><svg class="i"><use href="#${icon}"/></svg><em>${path}</em><span class="drop">▼</span></div>
+        <span class="go"><i></i>Go</span></div>`,
+    side: `
+      <div class="side">
+        <div class="pane"><h4><span>File and Folder Tasks</span><i></i></h4><div class="in">
+          <a href="Martin_Pazdera_CV.pdf" target="_blank"><svg class="i"><use href="#pdf"/></svg>Download my CV</a>
+          <a href="mailto:martinpazdera321@gmail.com"><svg class="i"><use href="#mail"/></svg>E-mail this person</a></div></div>
+        <div class="pane"><h4><span>Other Places</span><i></i></h4><div class="in">${places}</div></div>
+        <div class="pane"><h4><span>Details</span><i></i></h4><div class="in"><b>Martin Pazdera</b><br>Data engineer &amp; AI agent developer<br>Prague</div></div>
+      </div>`,
+  };
+}
+
+function openWindow({ id, title, icon, path, html, notepad = false, app = false, w = 680, h = 460, status = "" }) {
+  if (open.has(id)) { open.get(id).win.style.display = "flex"; focusWin(id); return null; }
+
+  const small = innerWidth < 640;
+  const win = document.createElement("div");
+  win.className = "win" + (notepad ? " notepad" : "") + (app ? " app" : "") + (small ? " max" : "");
+  win.style.width = Math.min(w, innerWidth - 20) + "px";
+  win.style.height = Math.min(h, innerHeight - 50) + "px";
+  win.style.left = Math.max(10, Math.min(innerWidth - w - 10, 130 + offset)) + "px";
+  win.style.top = Math.max(6, 30 + offset) + "px";
+  offset = (offset + 26) % 180;
+
+  const ex = notepad || app ? { top: "", side: "" } : explorerChrome(id, path, icon);
+  const menus = app ? ["File", "Options", "Help"] : notepad ? ["File", "Edit", "Format", "View", "Help"] : ["File", "Edit", "View", "Favorites", "Tools", "Help"];
+  win.innerHTML = `
+    <div class="title"><svg class="i"><use href="#${icon}"/></svg><b>${title}</b>
+      <div class="tbtn min" data-act="min" title="Minimize"></div><div class="tbtn max" data-act="max" title="Maximize"></div><div class="tbtn close" data-act="close" title="Close"></div>
+    </div>
+    <div class="menubar">${menus.map(m => `<span>${m}</span>`).join("")}${notepad || app ? "" : `<div class="logo"><svg class="i"><use href="#flag"/></svg></div>`}</div>
+    ${ex.top}
+    <div class="body">${ex.side}<div class="content">${html}</div></div>
+    ${notepad ? "" : `<div class="status"><span>${status || "Martin Pazdera — CV"}</span><span class="mc"><svg class="i"><use href="#computer"/></svg>My Computer</span></div>`}`;
+
+  $("#desktop").appendChild(win);
+
+  const task = document.createElement("div");
+  task.className = "task";
+  task.innerHTML = `<svg class="i"><use href="#${icon}"/></svg><span>${title}</span>`;
+  task.onclick = () => {
+    if (win.style.display === "none") { win.style.display = "flex"; focusWin(id); Sound.maximize(); }
+    else if (!task.classList.contains("active")) focusWin(id);
+    else { win.style.display = "none"; task.classList.remove("active"); Sound.minimize(); }
+  };
+  $("#tasks").appendChild(task);
+  open.set(id, { win, task });
+
+  win.addEventListener("pointerdown", e => { e.stopPropagation(); focusWin(id); });
+  $$("[data-act]", win).forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const act = b.dataset.act;
+    if (act === "close") { win.remove(); task.remove(); open.delete(id); }
+    if (act === "min") { win.style.display = "none"; task.classList.remove("active"); Sound.minimize(); }
+    if (act === "max") { win.classList.toggle("max"); Sound.maximize(); }
+  });
+  $$("[data-open]", win).forEach(a => a.onclick = e => { e.preventDefault(); openFolder(a.dataset.open); });
+  $$(".pane h4", win).forEach(h => h.onclick = () => h.parentElement.classList.toggle("shut"));
+  $$(".meter", win).forEach(m => m.innerHTML = "<i></i>".repeat(+m.dataset.n));
+
+  dragBy($(".title", win), win);
+  $(".title", win).addEventListener("dblclick", () => win.classList.toggle("max"));
+  focusWin(id);
+  return win;
+}
+
+function dragBy(handle, win) {
+  handle.addEventListener("pointerdown", e => {
+    if (e.target.closest(".tbtn") || win.classList.contains("max")) return;
+    const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
+    const move = ev => {
+      win.style.left = Math.min(innerWidth - 80, Math.max(-win.offsetWidth + 80, ev.clientX - sx)) + "px";
+      win.style.top = Math.min(innerHeight - 60, Math.max(0, ev.clientY - sy)) + "px";
+    };
+    const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", up);
+  });
+}
+
+// XP-style message box with an error icon and an OK button
+function msgBox(title, text) {
+  const win = document.createElement("div");
+  win.className = "win dialog";
+  win.style.width = "380px";
+  win.innerHTML = `<div class="title"><b>${title}</b><div class="tbtn close" data-act="close"></div></div>
+    <div class="msg"><svg><use href="#err"/></svg><div>${text}</div></div>
+    <div class="btns"><button class="xpbtn def">OK</button></div>`;
+  $("#desktop").appendChild(win);
+  win.style.left = (innerWidth - win.offsetWidth) / 2 + "px";
+  win.style.top = (innerHeight - win.offsetHeight) / 2.4 + "px";
+  win.style.zIndex = ++z + 1000;
+  const close = () => win.remove();
+  win.querySelector("[data-act]").onclick = close;
+  win.querySelector("button").onclick = close;
+  win.addEventListener("pointerdown", e => e.stopPropagation());
+  dragBy(win.querySelector(".title"), win);
+  win.querySelector("button").focus();
+  Sound.error();
+}
+
+// ================= Opening folders & files =================
+function openFile(item) {
+  const text = [item.title, item.when || "", "-".repeat(50), "", ...item.points.map(p => "• " + p)].join("\n");
+  const esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  openWindow({ id: "file:" + item.file, title: item.file + " - Notepad", icon: "doc", html: esc, notepad: true, w: 580, h: 340 });
+}
+
+function openFolder(key) {
+  const f = folders.find(x => x.key === key);
+  if (key === "bin") Sound.recycle(); else Sound.click();
+  if (f.href) { window.open(f.href, "_blank"); return; }
+  if (f.app) { openTrader(); return; }
+  const tpl = document.getElementById("t-" + key);
+  const win = openWindow({ id: key, title: f.label, icon: f.icon, path: f.path,
+    html: tpl ? tpl.innerHTML : `<div class="files"></div>`,
+    status: f.files ? `${f.files.length} objects` : "" });
+  if (win && f.files) {
+    const box = $(".files", win);
+    f.files.forEach(item => box.appendChild(iconEl(item.file, item.icon || "doc", () => item.app ? openTrader() : item.msg ? msgBox(item.file, item.msg) : openFile(item))));
+  }
+}
+
+// ================= Battery Trader.exe =================
+// Dynamic programming over battery levels, same as BatteryOptimizer in Scala:
+// best[s] = best profit so far with the battery at level s. Each hour a level is
+// reached by staying idle, charging from s-1, or discharging from s+1.
+function optimize(prices, { cap, pow, eff, wear }) {
+  const step = pow;                                  // MWh moved in one hour at full power
+  const levels = Math.max(1, Math.round(cap / step));
+  const oneWay = Math.sqrt(eff);
+  let best = Array.from({ length: levels + 1 }, (_, s) => s === 0 ? { p: 0, acts: [] } : null);
+  for (const price of prices) {
+    const buy = price * step / oneWay, sell = (price * oneWay - wear) * step;
+    best = best.map((_, s) => {
+      const opts = [];
+      if (best[s]) opts.push({ p: best[s].p, a: "idle", from: best[s] });
+      if (s > 0 && best[s - 1]) opts.push({ p: best[s - 1].p - buy, a: "charge", from: best[s - 1] });
+      if (s < levels && best[s + 1]) opts.push({ p: best[s + 1].p + sell, a: "sell", from: best[s + 1] });
+      if (!opts.length) return null;
+      const o = opts.reduce((x, y) => y.p > x.p ? y : x);
+      return { p: o.p, acts: [...o.from.acts, o.a] };
+    });
+  }
+  return { profit: best[0].p, acts: best[0].acts };   // the day must end empty
+}
+
+function blocksOf(acts) {
+  const out = [];
+  acts.forEach((a, h) => {
+    const last = out[out.length - 1];
+    if (last && last.a === a && last.end === h) last.end = h + 1; else out.push({ a, start: h, end: h + 1 });
+  });
+  return out.filter(b => b.a !== "idle");
+}
+
+const eur = v => (v < 0 ? "−" : "") + "€" + Math.abs(v).toLocaleString("en", { maximumFractionDigits: 0 });
+const hh = h => String(h).padStart(2, "0") + ":00";
+
+function drawChart(svgEl, prices, acts) {
+  const W = 720, H = 200, padL = 40, padB = 18, padT = 8;
+  const lo = Math.min(0, ...prices), hi = Math.max(...prices);
+  const y = v => padT + (hi - v) / (hi - lo || 1) * (H - padT - padB);
+  const bw = (W - padL - 6) / 24;
+  const color = { charge: "#3fbf2a", sell: "#e0452b", idle: "#9db3dc" };
+  let g = "";
+  for (let k = 0; k <= 4; k++) {
+    const v = lo + (hi - lo) * k / 4;
+    g += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${padL - 4}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="#666">${Math.round(v)}</text>`;
+  }
+  prices.forEach((p, h) => {
+    const x = padL + h * bw + 1, top = Math.min(y(p), y(0)), ht = Math.max(1, Math.abs(y(p) - y(0)));
+    g += `<rect x="${x}" y="${top}" width="${bw - 2}" height="${ht}" fill="${color[acts[h]]}" stroke="rgba(0,0,0,.25)"><title>${hh(h)}  ${p} €/MWh  (${acts[h]})</title></rect>`;
+    if (h % 3 === 0) g += `<text x="${x + bw / 2}" y="${H - 5}" font-size="9" text-anchor="middle" fill="#444">${hh(h)}</text>`;
+  });
+  g += `<text x="4" y="12" font-size="9" fill="#666">€/MWh</text>`;
+  svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svgEl.innerHTML = g;
+}
+
+function openTrader() {
+  const win = openWindow({ id: "trader", title: "Battery Trader.exe", icon: "battery", app: true,
+    html: document.getElementById("t-trader").innerHTML, w: 790, h: 600, status: "Ready" });
+  if (!win) return;
+  const F = name => win.querySelector(`[data-f="${name}"]`);
+  const status = t => win.querySelector(".status span").textContent = t;
+  const days = Object.keys(PRICES.CZ);
+  F("day").innerHTML = days.slice().reverse().map(d => `<option>${d}</option>`).join("");
+
+  const params = () => ({ cap: +F("cap").value, pow: +F("pow").value, eff: +F("eff").value / 100, wear: +F("wear").value });
+
+  function withProgress(fn) {
+    const bar = win.querySelector(".progress"), fill = bar.firstElementChild;
+    bar.style.display = "block"; fill.style.width = "0";
+    status("Calculating...");
+    document.body.classList.add("busy");
+    requestAnimationFrame(() => fill.style.width = "100%");
+    setTimeout(() => { bar.style.display = "none"; document.body.classList.remove("busy"); fn(); Sound.ding(); }, 750);
+  }
+
+  function runDay() {
+    const zone = F("zone").value, day = F("day").value, prm = params();
+    const prices = PRICES[zone][day];
+    const { profit, acts } = optimize(prices, prm);
+    drawChart(F("chart"), prices, acts);
+    F("profit").textContent = eur(profit);
+    F("profit").className = "big" + (profit < 0 ? " neg" : "");
+    const bl = blocksOf(acts);
+    F("blocks").innerHTML = bl.length
+      ? bl.map(b => `<span class="sw" style="background:${b.a === "charge" ? "#3fbf2a" : "#e0452b"}"></span>${b.a === "charge" ? "Charge" : "Sell"} ${hh(b.start)}–${hh(b.end)}`).join("<br>")
+      : "No trade pays off today — the battery stays idle.";
+    const rows = Object.keys(PRICES).map(z => ({ z, p: optimize(PRICES[z][day], prm).profit })).sort((a, b) => b.p - a.p);
+    F("zones").innerHTML = `<tr><th>Zone</th><th>Profit ${day}</th></tr>` +
+      rows.map((r, i) => `<tr class="${i ? "" : "best"}"><td>${r.z}${i ? "" : " (best)"}</td><td>${eur(r.p)}</td></tr>`).join("");
+    status(`${zone} ${day}: ${bl.length} trade block(s), profit ${eur(profit)}`);
+  }
+
+  function runMonth() {
+    const prm = params();
+    const rows = Object.keys(PRICES).map(z => ({ z, p: days.reduce((sum, d) => sum + optimize(PRICES[z][d], prm).profit, 0) }))
+      .sort((a, b) => b.p - a.p);
+    F("zones").innerHTML = `<tr><th>Zone</th><th>Profit, ${days.length} days</th></tr>` +
+      rows.map((r, i) => `<tr class="${i ? "" : "best"}"><td>${r.z}${i ? "" : " (best)"}</td><td>${eur(r.p)}</td></tr>`).join("");
+    status(`${days[0]} – ${days[days.length - 1]}: best zone ${rows[0].z}, ${eur(rows[0].p)}`);
+  }
+
+  F("run").onclick = () => withProgress(runDay);
+  F("month").onclick = () => withProgress(runMonth);
+  ["zone", "day"].forEach(n => F(n).onchange = runDay);
+  runDay();
+}
+
+// ================= Desktop: icons, selection box, right-click =================
+const desk = $("#desktop");
+folders.forEach(f => {
+  const el = iconEl(f.label, f.icon, () => openFolder(f.key));
+  el.dataset.key = f.key;
+  makeDraggable(el);
+  $("#icons").appendChild(el);
+});
+
+// ---- Icon layout: a grid like XP's. Negative col/row count from the right/bottom edge.
+const CELL_W = 82, CELL_H = 86, PAD = 8;
+const DEFAULT_LAYOUT = {
+  about: [0, 0], experience: [0, 1], skills: [0, 2], education: [0, 3], other: [0, 4], contact: [0, 5],
+  projects: [-3, 0], trader: [-2, 0], cv: [-1, 0],     // out in the sky, top-right
+  bin: [-1, -1],                                        // Recycle Bin bottom-right, like XP
+};
+const saved = JSON.parse(localStorage.getItem("iconLayout") || "{}");
+
+function gridSize() {
+  return { cols: Math.max(1, Math.floor((desk.clientWidth - PAD) / CELL_W)), rows: Math.max(1, Math.floor((desk.clientHeight - PAD) / CELL_H)) };
+}
+function cellOf(key) {
+  const { cols, rows } = gridSize();
+  let [c, r] = saved[key] || DEFAULT_LAYOUT[key] || [0, 0];
+  if (c < 0) c += cols; if (r < 0) r += rows;
+  return [Math.min(Math.max(c, 0), cols - 1), Math.min(Math.max(r, 0), rows - 1)];
+}
+function layoutIcons() {
+  const taken = new Set();
+  $$("#icons .icon").forEach(el => {
+    let [c, r] = cellOf(el.dataset.key);
+    const { rows } = gridSize();
+    while (taken.has(c + "," + r)) { r++; if (r >= rows) { r = 0; c++; } }   // never stack two icons
+    taken.add(c + "," + r);
+    el.style.left = PAD + c * CELL_W + "px";
+    el.style.top = PAD + r * CELL_H + "px";
+  });
+}
+addEventListener("resize", layoutIcons);
+
+// Drag an icon; on drop it snaps to the nearest free grid cell and the spot is remembered
+function makeDraggable(el) {
+  el.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    const sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
+    let moved = false;
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 5) return;
+      moved = true; el.classList.add("dragging");
+      el.style.left = ox + ev.clientX - sx + "px";
+      el.style.top = oy + ev.clientY - sy + "px";
+    };
+    const up = () => {
+      removeEventListener("pointermove", move); removeEventListener("pointerup", up);
+      if (!moved) return;
+      el.classList.remove("dragging");
+      const { cols, rows } = gridSize();
+      const c = Math.min(cols - 1, Math.max(0, Math.round((el.offsetLeft - PAD) / CELL_W)));
+      const r = Math.min(rows - 1, Math.max(0, Math.round((el.offsetTop - PAD) / CELL_H)));
+      const other = $$("#icons .icon").find(o => o !== el && cellOf(o.dataset.key).join() === [c, r].join());
+      if (other) saved[other.dataset.key] = cellOf(el.dataset.key);   // swap places with the icon already there
+      saved[el.dataset.key] = [c, r];
+      localStorage.setItem("iconLayout", JSON.stringify(saved));
+      layoutIcons();
+    };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", up);
+  });
+}
+layoutIcons();
+
+const selbox = $("#selbox");
+desk.addEventListener("pointerdown", e => {
+  if (e.button !== 0) return;
+  $$("#icons .icon.sel").forEach(i => i.classList.remove("sel"));
+  const x0 = e.clientX, y0 = e.clientY;
+  const move = ev => {
+    const l = Math.min(x0, ev.clientX), t = Math.min(y0, ev.clientY), r = Math.max(x0, ev.clientX), b = Math.max(y0, ev.clientY);
+    Object.assign(selbox.style, { display: "block", left: l + "px", top: t + "px", width: r - l + "px", height: b - t + "px" });
+    $$("#icons .icon").forEach(ic => {
+      const q = ic.getBoundingClientRect();
+      ic.classList.toggle("sel", q.left < r && q.right > l && q.top < b && q.bottom > t);
+    });
+  };
+  const up = () => { selbox.style.display = "none"; removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
+  addEventListener("pointermove", move);
+  addEventListener("pointerup", up);
+});
+
+const ctx = $("#ctx");
+desk.addEventListener("contextmenu", e => {
+  if (e.target.closest(".win")) return;
+  e.preventDefault();
+  Object.assign(ctx.style, { display: "block", left: Math.min(e.clientX, innerWidth - 180) + "px", top: Math.min(e.clientY, innerHeight - 160) + "px" });
+});
+ctx.addEventListener("click", e => {
+  const act = e.target.dataset.ctx;
+  if (!act) return;
+  ctx.style.display = "none";
+  if (act === "arrange") { for (const k in saved) delete saved[k]; localStorage.removeItem("iconLayout"); layoutIcons(); Sound.click(); }
+  if (act === "refresh") { $("#icons").style.visibility = "hidden"; setTimeout(() => $("#icons").style.visibility = "", 180); }
+  if (act === "cv") window.open("Martin_Pazdera_CV.pdf", "_blank");
+  if (act === "mail") location.href = "mailto:martinpazdera321@gmail.com";
+  if (act === "about") openFolder("about");
+});
+
+// ================= Start menu =================
+const sm = $("#startmenu");
+folders.filter(f => f.path || f.app).forEach((f, i) => {
+  const a = document.createElement("div");
+  a.className = "item";
+  a.innerHTML = `${svg(f.icon)}${i < 4 ? `<b>${f.label}</b>` : f.label}`;
+  a.onclick = () => { closeStart(); openFolder(f.key); };
+  (i < 4 ? $("#smLeft") : $("#smRight")).appendChild(a);
+});
+const closeStart = () => { sm.classList.remove("open"); $("#start").classList.remove("on"); };
+$("#start").onclick = e => { e.stopPropagation(); Sound.click(); sm.classList.toggle("open"); $("#start").classList.toggle("on"); };
+$("#allProg").onclick = () => { closeStart(); openFolder("projects"); };
+$("#logoff").onclick = () => { closeStart(); Sound.logoff(); showWelcome(); };
+$("#turnoff").onclick = () => { closeStart(); sessionStorage.removeItem("loggedIn"); Sound.shutdown(); setTimeout(boot, 1800); };
+document.addEventListener("click", e => {
+  if (!sm.contains(e.target)) closeStart();
+  if (!ctx.contains(e.target)) ctx.style.display = "none";
+});
+
+// ================= Tray: clock + balloon =================
+const tick = () => {
+  const d = new Date();
+  $("#clock").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  $("#tray").title = d.toLocaleDateString([], { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+};
+tick(); setInterval(tick, 10000);
+const balloon = $("#balloon");
+const showBalloon = () => { balloon.style.display = "block"; Sound.balloon(); clearTimeout(showBalloon.t); showBalloon.t = setTimeout(() => balloon.style.display = "none", 9000); };
+$("#balloonX").onclick = () => balloon.style.display = "none";
+$("#trayInfo").onclick = showBalloon;
+
+// ================= Boot -> welcome -> desktop =================
+const bootEl = $("#boot"), welcome = $("#welcome");
+
+function boot() {
+  bootEl.style.display = "flex";
+  welcome.style.display = "none";
+  clearTimeout(boot.t);
+  boot.t = setTimeout(showWelcome, 2600);
+}
+bootEl.onclick = () => { clearTimeout(boot.t); showWelcome(); };
+
+function showWelcome() {
+  bootEl.style.display = "none";
+  welcome.classList.remove("gone");
+  welcome.style.display = "flex";
+  $("#welcomeMsg").textContent = "To begin, click your user name";
+}
+
+function logOn() {
+  document.body.classList.add("busy");
+  Sound.startup();
+  $("#welcomeMsg").textContent = "Loading your personal settings...";
+  setTimeout(() => {
+    document.body.classList.remove("busy");
+    welcome.classList.add("gone");
+    setTimeout(() => welcome.style.display = "none", 600);
+    sessionStorage.setItem("loggedIn", "1");
+    if (!open.has("about")) openFolder("about");
+    setTimeout(showBalloon, 700);
+  }, 900);
+}
+$("#userTile").onclick = logOn;
+
+// Tray speaker: mute / unmute (remembered between visits)
+const traySound = $("#traySound");
+const paintSpeaker = () => { traySound.innerHTML = `<use href="#${Sound.muted ? "speakerOff" : "speaker"}"/>`; traySound.setAttribute("aria-label", Sound.muted ? "Sound off" : "Sound on"); };
+traySound.onclick = () => { Sound.toggle(); paintSpeaker(); };
+paintSpeaker();
+
+if (sessionStorage.getItem("loggedIn")) { bootEl.style.display = "none"; openFolder("about"); }
+else boot();
+</script>
+</body>
+</html>
